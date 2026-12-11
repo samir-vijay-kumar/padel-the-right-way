@@ -1,0 +1,359 @@
+<!-- Padel, the right way: unofficial concept prototype. Author: Samir Vijay Kumar. Not affiliated with Cult.fit / Cult. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Padel, the right way · Unofficial concept prototype</title>
+<meta name="claude:search" content="A clickable phone prototype for a beginner padel track: a safety check, coached drills, a level-up moment and a skill-matched doubles game. Dark screens with a soft moving colour glow, glass cards, action photos of padel players, confetti and optional win chimes. An unofficial fitness app concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070c;--ink:#fff;--mute:rgba(255,255,255,.66);--glass:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);
+--yel:#ffdc18;--blu:#00beff;--pnk:#ff3278;--ok:#0fe498;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Montserrat,system-ui,sans-serif;background:#16161c;color:var(--ink);display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px;border-radius:6px}
+.device{width:390px;height:800px;border-radius:44px;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 0 0 10px #000,0 30px 80px rgba(0,0,0,.6)}
+body.full .device{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+/* aurora */
+.aurora{position:absolute;inset:-30%;filter:blur(70px);opacity:.38;pointer-events:none}
+.aurora i{position:absolute;width:55%;height:45%;border-radius:50%;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--blu);left:5%;top:10%}
+.aurora i:nth-child(2){background:var(--pnk);right:0;top:35%;animation-duration:22s;animation-delay:-6s}
+.aurora i:nth-child(3){background:var(--yel);left:25%;bottom:0;opacity:.6;animation-duration:26s;animation-delay:-12s}
+@keyframes drift{to{transform:translate(18%,12%) scale(1.15)}}
+.badge-uc{position:absolute;top:0;left:0;right:0;z-index:50;text-align:center;font-size:10px;letter-spacing:.06em;padding:12px 0 6px;color:var(--mute);pointer-events:none}
+.topbar{position:absolute;top:30px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:0 18px;height:40px}
+.iconbtn{width:36px;height:36px;border-radius:50%;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;font-size:15px}
+.iconbtn[hidden]{visibility:hidden}
+.screens{position:absolute;inset:0}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:80px 20px 28px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.screen.back{transform:translateX(-30px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tag{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.8);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:31px;line-height:1.08;font-weight:900;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.12;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px;line-height:1.45}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cta{display:block;width:100%;padding:16px;border-radius:14px;background:#fff;color:#000;font-weight:800;font-size:15px;text-align:center;transition:transform .2s var(--spring)}
+.cta:active{transform:scale(.96)}
+.cta.ghost{background:transparent;color:#fff;border:1.5px solid var(--line);margin-top:10px}
+.grow{flex:1;min-height:16px}
+.reveal>*{opacity:0;transform:translateY(14px)}
+.screen.on .reveal>*{animation:rise .6s var(--ease) forwards}
+.screen.on .reveal>*:nth-child(2){animation-delay:.07s}.screen.on .reveal>*:nth-child(3){animation-delay:.14s}.screen.on .reveal>*:nth-child(4){animation-delay:.21s}.screen.on .reveal>*:nth-child(5){animation-delay:.28s}.screen.on .reveal>*:nth-child(6){animation-delay:.35s}.screen.on .reveal>*:nth-child(7){animation-delay:.42s}.screen.on .reveal>*:nth-child(8){animation-delay:.49s}
+@keyframes rise{to{opacity:1;transform:none}}
+/* 1 discover */
+#s1{padding:0}
+.hero{position:relative;height:47%;min-height:300px;flex:none;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.08);transition:transform 6s var(--ease)}
+.screen.on .hero img{transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,12,.2) 0%,rgba(7,7,12,0) 30%,rgba(7,7,12,.7) 75%,rgba(7,7,12,1) 100%)}
+.hero .over{position:absolute;left:20px;right:20px;bottom:6px;z-index:2}
+.s1body{padding:12px 20px 28px;background:linear-gradient(var(--bg),rgba(7,7,12,.6));display:flex;flex-direction:column;flex:1}
+.price{display:inline-block;background:var(--yel);color:#000;padding:0 6px;border-radius:6px}
+.track{display:flex;gap:6px;margin:16px 0 10px}
+.track span{flex:1;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);border-top:3px solid var(--line);padding-top:6px}
+.track span.on{border-color:var(--yel);color:#fff}
+.shield{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:13px;line-height:1.35}
+.shield b{display:block}
+.dot{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;background:rgba(15,228,152,.16);color:var(--ok)}
+/* 2 safety */
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);font-size:12px;font-weight:700;transition:all .25s var(--spring)}
+.seg button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff;transform:scale(1.05)}
+.advice{margin-top:16px;padding:14px;font-size:13px;line-height:1.45;border-left:3px solid var(--ok)}
+.advice small{display:block;color:var(--mute);margin-top:6px;font-size:11px}
+/* 3 track */
+.lvl{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.lvl .n{font-size:44px;font-weight:900;line-height:1}
+.lvl .n small{font-size:13px;color:var(--mute);font-weight:600;display:block;text-transform:uppercase;letter-spacing:.08em}
+.ring{width:74px;height:74px}
+.ring circle{fill:none;stroke-width:7}
+.ring .bgc{stroke:var(--line)}.ring .fg{stroke:var(--yel);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201;transition:stroke-dashoffset 1.2s var(--ease) .3s;transform:rotate(-90deg);transform-origin:50% 50%}
+.session{padding:14px;display:flex;gap:12px;align-items:center;margin:12px 0}
+.session .d{width:48px;height:48px;border-radius:12px;background:var(--pnk);display:grid;place-items:center;font-weight:900;font-size:12px;line-height:1.05;text-align:center;flex:none}
+.drill{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;font-weight:600;font-size:14px}
+.ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:#000;transition:all .3s var(--spring)}
+.drill.done .ck{background:var(--ok);border-color:var(--ok);transform:scale(1.1)}
+.drill .t{margin-left:auto;color:var(--mute);font-size:12px;font-weight:500}
+.drill .go{color:var(--yel);font-size:12px;font-weight:700;margin-left:auto}
+.rest{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-top:12px;font-size:13px}
+.rest img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+/* 4 drill */
+.vid{position:relative;border-radius:20px;overflow:hidden;height:230px;flex:none;margin-bottom:16px}
+.vid img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play span{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.9);color:#000;display:grid;place-items:center;font-size:18px;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,255,255,0)}0%{box-shadow:0 0 0 0 rgba(255,255,255,.4)}}
+.vid .dur{position:absolute;right:12px;bottom:12px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:999px}
+.step{display:flex;gap:12px;padding:9px 0;font-size:14px;line-height:1.35}
+.step b{width:24px;height:24px;border-radius:50%;background:var(--glass);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+.stop{margin:12px 0;padding:14px;border-radius:16px;background:rgba(255,89,66,.12);border:1px solid rgba(255,89,66,.5);font-size:13px;line-height:1.45}
+.stop b{color:#ff8a78}
+.tip{font-size:13px;color:var(--mute);padding:0 2px}
+/* 5 win */
+#s5{align-items:center;text-align:center;overflow:hidden}
+.medal{position:relative;width:200px;height:200px;margin:24px auto 18px;flex:none}
+.medal .disc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,var(--yel),var(--pnk),var(--blu),var(--yel));padding:6px;transform:scale(.2) rotate(-120deg);opacity:0}
+.medal .disc div{width:100%;height:100%;border-radius:50%;background:var(--bg) url(img/overhead.jpg) center 20%/cover;display:grid;place-items:end center}
+.medal .num{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%) scale(0);background:var(--yel);color:#000;font-weight:900;font-size:30px;padding:4px 18px;border-radius:999px}
+.screen.on .medal .disc{animation:pop .9s var(--spring) .15s forwards}
+.screen.on .medal .num{animation:popn .6s var(--spring) .8s forwards}
+@keyframes pop{to{transform:none;opacity:1}}
+@keyframes popn{to{transform:translateX(-50%) scale(1)}}
+.stats{display:flex;gap:8px;margin:18px 0 12px;width:100%}
+.stats div{flex:1;padding:12px 6px;font-size:11px;color:var(--mute)}
+.stats b{display:block;font-size:22px;color:#fff;font-weight:900}
+.unlock{width:100%;padding:12px;font-size:13px;font-weight:600}
+.unlock b{color:var(--yel)}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:30}
+/* 6 match */
+.chips{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap;align-items:center}
+.chips .lab{font-size:12px;color:var(--mute);font-weight:600;margin-right:2px}
+.chip{padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);font-size:12px;font-weight:700;transition:all .25s var(--spring)}
+.chip[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.players{margin:12px 0}
+.pl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateX(24px)}
+.screen.on .pl{animation:slide .5s var(--spring) forwards}
+.screen.on .pl:nth-child(2){animation-delay:.15s}.screen.on .pl:nth-child(3){animation-delay:.3s}.screen.on .pl:nth-child(4){animation-delay:.45s}
+@keyframes slide{to{opacity:1;transform:none}}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#000;flex:none}
+.pl .nm{font-weight:700;font-size:14px}.pl .nm small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.pl .lv{margin-left:auto;font-size:12px;font-weight:800;border:1.5px solid var(--line);padding:4px 9px;border-radius:999px}
+.court{display:flex;gap:12px;padding:12px;align-items:center;margin-bottom:10px}
+.court img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.court b{font-size:14px}.court span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.split{display:flex;justify-content:space-between;padding:12px 14px;font-size:14px;align-items:center}
+.split b{font-size:18px}
+.confirmed{position:absolute;inset:0;z-index:35;background:rgba(7,7,12,.86);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
+.confirmed.on{opacity:1;visibility:visible;transition:opacity .35s var(--ease)}
+.tick{width:92px;height:92px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:18px;transform:scale(0)}
+.confirmed.on .tick{animation:pop .6s var(--spring) forwards}
+.tick svg{width:44px;stroke:#000;stroke-width:4;fill:none;stroke-dasharray:60;stroke-dashoffset:60}
+.confirmed.on .tick svg{animation:draw .5s var(--ease) .35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* 7 after */
+.stars{display:flex;gap:6px;margin-top:8px}
+.stars button{font-size:28px;color:var(--line);transition:transform .25s var(--spring),color .2s}
+.stars button.on{color:var(--yel);transform:scale(1.12)}
+.card{padding:14px;margin-top:12px}
+.card .eyebrow{margin-bottom:4px}
+.feel{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cool{margin-top:12px;padding:12px 14px;font-size:13px;border-left:3px solid var(--ok)}
+.ladder{position:relative;margin-top:16px;border-radius:18px;overflow:hidden;height:150px;flex:none}
+.ladder img{width:100%;height:100%;object-fit:cover}
+.ladder:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,12,.95) 40%,rgba(7,7,12,.45))}
+.ladder div{position:absolute;left:16px;top:16px;bottom:16px;z-index:2;display:flex;flex-direction:column;justify-content:center;max-width:65%}
+.ladder b{font-size:18px;font-weight:900;margin:4px 0}
+.ladder span{font-size:12px;color:var(--mute)}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#000;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;transition:all .35s var(--spring);z-index:60;white-space:nowrap;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:600px){body{display:block}.device{width:100vw;height:100dvh;border-radius:0;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.aurora i{animation:none}}
+</style>
+</head>
+<body>
+<main class="device" aria-label="Padel, the right way: unofficial concept prototype">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="badge-uc">UNOFFICIAL CONCEPT · NOT AFFILIATED WITH CULT</div>
+  <div class="topbar">
+    <button class="iconbtn" id="back" aria-label="Back" hidden>←</button>
+    <button class="iconbtn" id="sound" aria-pressed="false" aria-label="Sound off. Turn on win sounds">🔇</button>
+  </div>
+  <div class="screens">
+
+  <!-- 1 Discover -->
+  <section class="screen" id="s1" aria-label="Discover padel">
+    <div class="hero">
+      <img src="img/hero-smash.jpg" alt="A padel player leaps for an overhead smash on an indoor blue court">
+      <div class="over"><span class="tag">● Experience Padel</span></div>
+    </div>
+    <div class="s1body reveal">
+      <h1>Your first padel game. <span class="price">₹199.</span> No partner needed.</h1>
+      <p class="sub" style="margin-top:10px">Spain's favourite racket sport, made easy for everyday people. Four weeks from first swing to your first real match.</p>
+      <div class="track" aria-label="4-week track"><span class="on">Try</span><span>Coached</span><span>Confident</span><span>Playing</span></div>
+      <div class="glass shield"><span class="dot">✚</span><span><b>Learn it the right way</b>Safety check and warm-up in every session. Skip the early injuries.</span></div>
+      <div class="grow"></div>
+      <button class="cta" data-go="2">Try padel for ₹199</button>
+    </div>
+  </section>
+
+  <!-- 2 Safety check -->
+  <section class="screen" id="s2" aria-label="Safety check">
+    <div class="reveal">
+      <p class="eyebrow">Before you play · 30 seconds</p>
+      <h2 style="margin:8px 0 6px">A quick check, so padel feels good from day one.</h2>
+      <div class="q">Elbow or wrist pain lately?<div class="seg" data-q="elbow"><button aria-pressed="false">Yes</button><button aria-pressed="true">No</button></div></div>
+      <div class="q">Knee or back trouble?<div class="seg" data-q="knee"><button aria-pressed="true">Yes</button><button aria-pressed="false">No</button></div></div>
+      <div class="q">Played a racket sport?<div class="seg"><button aria-pressed="false">Yes</button><button aria-pressed="true">No</button></div></div>
+      <div class="q">Workouts a week<div class="seg"><button aria-pressed="false">0</button><button aria-pressed="true">1–3</button><button aria-pressed="false">4+</button></div></div>
+      <div class="glass advice" id="advice" aria-live="polite"></div>
+    </div>
+    <div class="grow"></div>
+    <button class="cta" data-go="3" data-sfx="tap">Book my first session</button>
+  </section>
+
+  <!-- 3 Track home -->
+  <section class="screen" id="s3" aria-label="My padel track">
+    <div class="reveal">
+      <p class="eyebrow">My padel track · Week 2</p>
+      <div class="lvl" style="margin-top:8px">
+        <div class="n"><small>Level</small><span id="lvlNum">1.2</span></div>
+        <svg class="ring" viewBox="0 0 74 74" aria-hidden="true"><circle class="bgc" cx="37" cy="37" r="32"/><circle class="fg" id="ringFg" cx="37" cy="37" r="32"/></svg>
+      </div>
+      <div class="track" style="margin:0 0 6px"><span class="on">Try</span><span class="on">Coached</span><span>Confident</span><span>Playing</span></div>
+      <h2 style="font-size:21px;margin-top:10px">One more session. You've got this.</h2>
+      <div class="glass session"><div class="d">SAT<br>7AM</div><div><b style="font-size:14px">Coached beginner session</b><div class="sub" style="font-size:12px">HSR Layout · 10 min warm-up included</div></div></div>
+      <p class="eyebrow" style="margin-top:6px">This week's drills</p>
+      <div>
+        <button class="drill done" disabled><span class="ck">✓</span>Ready position<span class="t">4 min</span></button>
+        <button class="drill" id="gripRow" data-go="4"><span class="ck"></span>Safe grip &amp; swing<span class="go">Start →</span></button>
+        <button class="drill" id="wallRow" data-wall><span class="ck"></span>Using the back wall<span class="t">5 min</span></button>
+      </div>
+      <div class="glass rest"><img src="img/rest.jpg" alt=""><span><b>Wednesday is rest day.</b><br><span class="sub" style="font-size:12px">Rest is a rep too.</span></span></div>
+    </div>
+  </section>
+
+  <!-- 4 Drill -->
+  <section class="screen" id="s4" aria-label="Drill: safe grip and swing">
+    <div class="reveal">
+      <div class="vid"><img src="img/grip.jpg" alt="Close-up of a player holding a padel racket with a relaxed grip"><div class="play"><span aria-hidden="true">▶</span></div><span class="dur">0:45</span></div>
+      <p class="eyebrow">Drill 2 of 3 · 6 min</p>
+      <h2 style="margin:6px 0 8px">Safe grip &amp; swing</h2>
+      <div class="step"><b>1</b>Hold the racket like a handshake. Relaxed, not tight.</div>
+      <div class="step"><b>2</b>Swing from the shoulder, not the wrist.</div>
+      <div class="step"><b>3</b>Soft hands at contact. Let the racket do the work.</div>
+      <div class="stop"><b>Stop if</b> you feel a sharp pain on the outside of your elbow. That's how tennis elbow starts. Rest, then try slower.</div>
+      <p class="tip">Coach tip: slow swings first. Power comes later.</p>
+    </div>
+    <div class="grow"></div>
+    <button class="cta" id="drillDone" data-go="5" data-sfx="win">Done. Mark complete</button>
+  </section>
+
+  <!-- 5 Small win -->
+  <section class="screen" id="s5" aria-label="Level up">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <p class="eyebrow" style="margin-top:10px">Week 3</p>
+    <div class="medal" aria-hidden="true"><div class="disc"><div></div></div><div class="num">1.5</div></div>
+    <div class="reveal" style="width:100%">
+      <h2>Level 1.5 unlocked. That's a small win.</h2>
+      <div class="stats"><div class="glass"><b>6</b>drills done</div><div class="glass"><b>3</b>sessions</div><div class="glass"><b>0</b>sore elbows</div></div>
+      <div class="glass unlock"><b>New:</b> matched games at your level are open.</div>
+    </div>
+    <div class="grow"></div>
+    <div style="width:100%"><button class="cta" data-go="6">Find my game</button><button class="cta ghost" id="share">Share my win</button></div>
+  </section>
+
+  <!-- 6 Matched game -->
+  <section class="screen" id="s6" aria-label="Your matched game">
+    <div class="reveal">
+      <span class="tag" style="font-size:10px">Matched for you</span>
+      <h1 style="margin-top:12px;font-size:28px">3 players at your level. Saturday, 7 AM. You in?</h1>
+      <div class="chips" role="group" aria-label="Play with"><span class="lab">Play with</span><button class="chip" aria-pressed="true" data-mix="any">Anyone</button><button class="chip" aria-pressed="false" data-mix="mixed">Mixed</button><button class="chip" aria-pressed="false" data-mix="women">Women only</button></div>
+    </div>
+    <div class="players" id="players" aria-live="polite"></div>
+    <div class="glass court"><img src="img/hero-smash.jpg" alt=""><div><b>Court 2 · HSR Layout</b><span>60 min · 10 min warm-up first</span></div></div>
+    <div class="glass split"><span>Split 4 ways</span><b>₹350 each</b></div>
+    <div class="grow"></div>
+    <button class="cta" id="imIn" data-sfx="match">I'm in</button>
+    <button class="cta ghost" data-toast="We'll find you another slot this week.">Another time</button>
+    <div class="confirmed" id="confirmed" role="dialog" aria-label="Game booked">
+      <div class="tick"><svg viewBox="0 0 44 44"><path d="M10 23l8 8 16-17"/></svg></div>
+      <h2>You're in. See you on court.</h2>
+      <p class="sub" style="margin:10px 0 24px">Saturday, 7 AM. Warm-up starts 6:50. Your share is paid, the rest is split.</p>
+      <button class="cta" data-go="7">Fast-forward to after the game</button>
+    </div>
+  </section>
+
+  <!-- 7 After the game -->
+  <section class="screen" id="s7" aria-label="After the game">
+    <div class="reveal">
+      <p class="eyebrow">Game done · Saturday</p>
+      <h2 style="margin-top:8px">Your first real match. One more small win.</h2>
+      <div class="glass card"><p class="eyebrow">Was it a fair game?</p><div class="stars" id="stars" role="group" aria-label="Rate fairness"></div></div>
+      <div class="glass card"><p class="eyebrow">How does your body feel?</p><div class="feel seg"><button aria-pressed="true">Great</button><button aria-pressed="false">A bit sore</button><button aria-pressed="false">Something hurts</button></div></div>
+      <div class="glass cool">Cool down: 5 min stretch for shoulders and forearms.</div>
+      <p class="eyebrow" style="margin-top:18px">What's next</p>
+      <div class="ladder"><img src="img/rackets.jpg" alt="Padel rackets and balls on a blue court"><div><span>Beginner ladder · 16 players · starts Jan</span><b>HSR Saturday Ladder</b><span>Play a match a week. Climb at your pace.</span></div></div>
+    </div>
+    <div class="grow"></div>
+    <button class="cta" data-sfx="win" data-toast="You're on the ladder. Week 1 starts in Jan." style="margin-top:16px">Join the ladder</button>
+    <button class="cta ghost" data-go="1">Start the story again</button>
+  </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<script>
+/* Author: Samir Vijay Kumar. Unofficial concept. */
+(function(){
+const P=new URLSearchParams(location.search);
+if(P.get('embed')==='1'||P.get('full')==='1')document.body.classList.add('full');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,hist=[];
+/* sound: Web Audio chimes, off by default */
+let soundOn=false,ac=null;
+function tone(f,t,d,type='sine',v=.18){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime+t);g.gain.linearRampToValueAtTime(v,ac.currentTime+t+.01);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)}
+function sfx(k){if(!soundOn)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ if(k==='tap')tone(880,0,.12,'triangle',.1);
+ if(k==='check')[784,1175].forEach((f,i)=>tone(f,i*.08,.25,'triangle',.14));
+ if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.45,'triangle',.16));
+ if(k==='match')[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.07,.5,'sine',.15));}
+$('#sound').onclick=e=>{soundOn=!soundOn;const b=e.currentTarget;b.textContent=soundOn?'🔊':'🔇';b.setAttribute('aria-pressed',soundOn);b.setAttribute('aria-label',soundOn?'Sound on. Turn off win sounds':'Sound off. Turn on win sounds');toast(soundOn?'Win sounds on':'Win sounds off');if(soundOn)sfx('tap')};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
+function go(n,isBack){n=+n;if(n===cur)return;const prev=$('#s'+cur);if(prev){prev.classList.remove('on');prev.classList.toggle('back',!isBack)}
+ if(!isBack&&cur)hist.push(cur);if(n===1)hist=[];
+ const s=$('#s'+n);s.classList.remove('back');void s.offsetWidth;s.scrollTop=0;s.classList.add('on');cur=n;
+ $('#back').hidden=n===1;$('#confirmed').classList.remove('on');
+ enter(n);try{parent!==window&&parent.postMessage({pbr:'step',step:n},'*')}catch(e){}}
+$('#back').onclick=()=>{if(hist.length)go(hist.pop(),true)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-toast],[data-sfx]');if(!b)return;
+ if(b.dataset.sfx)sfx(b.dataset.sfx);if(b.dataset.toast)toast(b.dataset.toast);if(b.dataset.go)setTimeout(()=>go(b.dataset.go),b.dataset.sfx==='win'?250:0)});
+/* segmented */
+$$('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sfx('tap');advice()}));
+function advice(){const knee=$('[data-q=knee] [aria-pressed=true]').textContent==='Yes',elb=$('[data-q=elbow] [aria-pressed=true]').textContent==='Yes';
+ let t=[];if(knee)t.push('a knee-friendly warm-up, and easy on lunges in week 1');if(elb)t.push('lighter swing drills and a forearm warm-up');
+ $('#advice').innerHTML=(t.length?'We\'ll add '+t.join(', plus ')+'.':'You\'re good to go. Every session still starts with a 10 min warm-up.')+'<small>Guidance, not medical advice. If something hurts, check with a doctor.</small>'}
+advice();
+/* track */
+let gripDone=false;
+$('#drillDone').addEventListener('click',()=>{gripDone=true});
+$('#wallRow').onclick=()=>toast('Unlocks after Safe grip & swing');
+/* players */
+const people={any:[['Riya','You · 0.4 km','1.5','#ffdc18'],['Ananya','2 km · 9 games','1.6','#00beff'],['Karthik','3 km · 6 games','1.4','#ff3278'],['Meera','1 km · 7 games','1.5','#0fe498']],
+ mixed:[['Riya','You · 0.4 km','1.5','#ffdc18'],['Arjun','2 km · 8 games','1.5','#00beff'],['Neha','1 km · 6 games','1.4','#ff3278'],['Vikram','3 km · 9 games','1.6','#0fe498']],
+ women:[['Riya','You · 0.4 km','1.5','#ffdc18'],['Ananya','2 km · 9 games','1.6','#00beff'],['Meera','1 km · 7 games','1.5','#ff3278'],['Sana','2 km · 5 games','1.4','#0fe498']]};
+function renderPlayers(k){$('#players').innerHTML=people[k].map(p=>`<div class="pl"><div class="av" style="background:${p[3]}">${p[0][0]}</div><div class="nm">${p[0]}<small>${p[1]}</small></div><span class="lv">Lvl ${p[2]}</span></div>`).join('')}
+$$('[data-mix]').forEach(b=>b.onclick=()=>{$$('[data-mix]').forEach(x=>x.setAttribute('aria-pressed',x===b));sfx('tap');renderPlayers(b.dataset.mix)});
+renderPlayers('any');
+$('#imIn').onclick=()=>{$('#confirmed').classList.add('on');burst()};
+$('#share').onclick=()=>{sfx('tap');toast('Win card copied. Go show off.')};
+/* stars */
+$('#stars').innerHTML=[1,2,3,4,5].map(i=>`<button aria-label="${i} star${i>1?'s':''}" data-s="${i}">★</button>`).join('');
+$('#stars').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.s;$$('#stars button').forEach((x,i)=>x.classList.toggle('on',i<n));sfx('check');if(n>=4)toast('Noted. More games like this one.')};
+/* screen entry */
+function enter(n){
+ if(n===3){const r=$('#ringFg');r.style.transition='none';r.style.strokeDashoffset=201;void r.getBoundingClientRect();r.style.transition='';const pct=gripDone?.62:.42;requestAnimationFrame(()=>r.style.strokeDashoffset=201*(1-pct));
+  const row=$('#gripRow');row.classList.toggle('done',gripDone);if(gripDone){row.querySelector('.ck').textContent='✓';row.querySelector('.go').textContent='Done';$('#lvlNum').textContent='1.4'}}
+ if(n===5){burst();sfx('win')}
+ if(n===7)$$('#stars button').forEach((x,i)=>x.classList.toggle('on',i<4));}
+/* confetti */
+function burst(){if(reduce)return;const c=cur===6?null:$('#confetti');const cv=c||(()=>{let k=document.getElementById('cf2');if(!k){k=document.createElement('canvas');k.id='cf2';k.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:36';$('#confirmed').appendChild(k)}return k})();
+ const ctx=cv.getContext('2d'),W=cv.width=cv.offsetWidth*2,H=cv.height=cv.offsetHeight*2;const cols=['#ffdc18','#00beff','#ff3278','#0fe498','#fff'];
+ const ps=Array.from({length:90},()=>({x:W/2,y:H*.32,vx:(Math.random()-.5)*26,vy:-Math.random()*24-6,s:Math.random()*10+6,c:cols[Math.random()*5|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
+ let f=0;(function loop(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.7;p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(++f<120)requestAnimationFrame(loop);else ctx.clearRect(0,0,W,H)})()}
+/* deep link + parent control */
+addEventListener('message',e=>{if(e.data&&e.data.pbr==='go')go(e.data.step)});
+go(+(P.get('view')||1)||1);
+})();
+</script>
+</body>
+</html>
