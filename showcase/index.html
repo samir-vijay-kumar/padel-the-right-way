@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+  Padel, the Right Way · showcase page
+  Author: Samir Vijay Kumar
+  © 2026 Samir Vijay Kumar. All rights reserved.
+  Unofficial concept. Not affiliated with, or endorsed by, Cult.fit or Cult.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Padel, the Right Way · an unofficial fitness concept by Samir Vijay Kumar</title>
+<meta name="description" content="A 4-week padel beginner track: a safety check, coached drills, small wins and a skill-matched doubles game. Unofficial concept by Samir Vijay Kumar, not affiliated with Cult.fit or Cult.">
+<meta name="author" content="Samir Vijay Kumar">
+<meta property="og:title" content="Padel, the Right Way">
+<meta property="og:description" content="An unofficial fitness concept by Samir Vijay Kumar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2329292B'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-size='22' font-weight='700' fill='%23FAF7F2'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#FAF7F2;--sand:#F2ECE3;--ink:#29292B;--muted:#6B645C;--line:#D9CFC1;--accent:#E0245E;--serif:"Fraunces",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:99}
+header.top{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
+.brand{font-family:var(--serif);font-size:19px;text-decoration:none}
+.top nav{display:flex;gap:20px;margin-left:auto;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted)}.top nav a:hover{color:var(--ink)}
+.cta{background:var(--ink);color:var(--paper);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:center;padding:56px 24px 72px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);background:#fff}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,68px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em}
+.promise{font-size:20px;line-height:1.5;margin:0 0 18px;max-width:34em}
+.unoff{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:0 0 10px}
+.role{font-size:14px;color:var(--muted);margin:0 0 28px}
+.tour h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.tour ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:520px}
+.tour button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+.tour button:hover,.tour button[aria-current="true"]{border-color:var(--ink)}
+.tour button b{font-family:var(--serif);font-size:20px;width:22px}
+.tour button span{display:block;font-size:13px;color:var(--muted)}
+.tour .row2{display:flex;gap:16px;margin-top:14px;font-size:14px;font-weight:600}
+.tour .row2 button{all:unset;cursor:pointer;text-decoration:underline}
+.stage{position:relative;justify-self:center}
+.phone{width:410px;height:820px;border-radius:52px;background:#1d1d1f;padding:12px;box-shadow:0 30px 60px -20px rgba(41,41,43,.45)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:42px;background:#07070c}
+.poster{display:none}
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+h2.st{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 24px;max-width:22em}
+.lead{font-size:18px;max-width:40em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:32px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat b{font-family:var(--serif);font-size:30px;display:block;line-height:1.1;margin-bottom:8px}
+.stat p{margin:0;font-size:14px;color:var(--muted)}
+.src{font-size:13px;color:var(--muted)}.src a{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 6px}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.ps{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);line-height:1.35;margin:0 0 28px;max-width:30em}
+.hmw{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:h}
+.hmw div{border-top:2px solid var(--ink);padding-top:12px}
+.hmw div::before{counter-increment:h;content:"How might we · " counter(h);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;font-weight:600}
+.feat{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center;padding:28px 0}
+.feat+.feat{border-top:1px dashed var(--line)}
+.feat img{border-radius:28px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(41,41,43,.5)}
+.feat h3{font-family:var(--serif);font-weight:600;font-size:26px;margin:0 0 10px}
+.feat .num{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+.feat p{margin:0 0 10px;max-width:34em}
+.feat .why{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+.shots{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.shots figure{margin:0}.shots img{border-radius:18px;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.wide{margin-top:28px;border-radius:12px;border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+.ai{font-size:14px;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+footer{background:var(--ink);color:var(--paper);padding:56px 0 40px;margin-top:40px}
+footer .closing{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);margin:0 0 24px}
+footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+footer .links a{border:1px solid rgba(250,247,242,.4);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:14px}
+footer .links a:first-child{background:var(--paper);color:var(--ink)}
+footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top:4px}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.stage{justify-self:start}.shots{grid-template-columns:repeat(3,1fr)}.top nav{display:none}.top .cta{margin-left:auto}}
+@media(max-width:700px){
+  .hero{padding:32px 20px 48px;gap:28px}.wrap{padding:0 20px}
+  .phone,.tour{display:none}
+  .poster{display:block;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+  .poster img{filter:blur(1.5px) brightness(.92)}
+  .poster a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:rgba(250,247,242,.35)}
+  .poster a b{background:var(--ink);color:var(--paper);padding:14px 26px;border-radius:999px;font-size:16px}
+  .poster a span{font-size:13px;font-weight:600;background:rgba(250,247,242,.9);padding:2px 10px;border-radius:99px}
+  .stats,.grid2,.hmw,.steps{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr;gap:16px}.feat img{max-width:260px}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#prototype">Samir Vijay Kumar</a>
+  <nav aria-label="Page"><a href="#prototype">Prototype</a><a href="#why">Story</a><a href="#solution">Solution</a><a href="#process">Process</a><a href="#next">Next</a></nav>
+  <a class="cta" href="#contact">Let's talk</a>
+</div></header>
+
+<main id="main">
+<section class="hero wrap" id="prototype" aria-labelledby="t">
+  <div>
+    <div class="pills"><span>Product design</span><span>Fitness &amp; sport</span><span>Working prototype</span></div>
+    <h1 id="t">Padel, the Right Way</h1>
+    <p class="promise">A first padel game for ₹199, no partner needed. Then four weeks of safe, coached basics and small wins, ending in a fair doubles match with three players at your level.</p>
+    <p class="unoff">An unofficial concept for Cult. Not affiliated with or endorsed by Cult.fit or Cult. No Cult logos or brand assets are used. People in the prototype are fictional; photos are from Unsplash.</p>
+    <p class="role">Concept, design and prototype by Samir Vijay Kumar · Dec 2026</p>
+    <div class="tour">
+      <h2>Try it in 5 steps</h2>
+      <ol>
+        <li><button data-step="1"><b>1</b><div>Try padel for ₹199<span>A low-pressure first game, with the 4-week track shown up front</span></div></button></li>
+        <li><button data-step="2"><b>2</b><div>Take the safety check<span>Four questions that tune the warm-up and drills</span></div></button></li>
+        <li><button data-step="4"><b>3</b><div>Learn a safe swing<span>A short drill with a "Stop if" note on every one</span></div></button></li>
+        <li><button data-step="5"><b>4</b><div>Celebrate a small win<span>Level 1.5 unlocks matched games</span></div></button></li>
+        <li><button data-step="6"><b>5</b><div>Join a fair match<span>Three players at your level. Choose Anyone, Mixed or Women only</span></div></button></li>
+      </ol>
+      <div class="row2"><button data-step="1">Start over</button><a href="app/">Open full screen ↗</a></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="phone"><iframe id="proto" src="app/?embed=1" title="Padel, the Right Way prototype" loading="lazy"></iframe></div>
+    <div class="poster"><img src="assets/screens/01-discover.jpg" alt="" width="390" height="800"><a href="app/"><b>View prototype</b><span>Opens full screen</span></a></div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="sec" id="why" aria-labelledby="why-h">
+  <p class="kicker">Why it matters</p>
+  <h2 class="st" id="why-h">Padel courts are arriving in India faster than padel players are.</h2>
+  <p class="lead">Picture Riya on a Sunday in Bengaluru. Her friends keep posting padel games. She's fit and curious, but she has never held a padel racket. She has no group of four at her level, and she worries about getting hurt in a new sport. So she books one game, feels lost, and doesn't come back.</p>
+  <p class="lead">Padel is always played as doubles on a premium court, so every regular player brings three more bookings. The courts are already here, but there's no path from a first try to playing every week, and nothing teaches beginners to play safely.</p>
+  <div class="stats">
+    <div class="stat"><b>70 → 300+</b><p>Padel courts in India, from 2023 to early 2026. About 40% of the community is women.</p></div>
+    <div class="stat"><b>40–95%</b><p>Share of padel players who reported an injury across studies. The elbow is the most common site.</p></div>
+    <div class="stat"><b>4 players</b><p>Every padel game is doubles, so each beginner who sticks brings three more bookings to the court.</p></div>
+  </div>
+  <p class="src">Sources: <a href="https://www.freepressjournal.in/sports/padel-surges-across-urban-india-with-300-courts-corporate-backing-and-ms-dhoni-investment-says-padelpark-india-co-founder-nikhil-sachdev" rel="noopener">Free Press Journal, Mar 2026</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10277135/" rel="noopener">Dahmen et al., BMJ Open Sport &amp; Exercise Medicine, 2023</a></p>
+</section>
+
+<section class="sec" id="who" aria-labelledby="who-h">
+  <p class="kicker">The user and the problem</p>
+  <h2 class="st" id="who-h">I designed for the curious beginner who wants to play, safely, with people at her level.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Riya, 29</h3><p class="sub">Works out 2 or 3 times a week · Bengaluru · never played padel</p><ul><li>Has seen friends post padel games and wants to try</li><li>Has no group of four at her level</li><li>Worries about getting hurt in a new racket sport</li><li>Will stick with something if she can see herself getting better</li></ul></div>
+    <div class="card"><h3>Why a fitness brand</h3><p class="sub">The edge over a plain court-booking app</p><ul><li>It starts from fitness and health, with court booking as one part</li><li>It can teach the basics, warm-ups and recovery</li><li>Its voice already celebrates small wins and everyday people</li></ul></div>
+  </div>
+  <p class="ps" style="margin-top:40px">“Curious beginners book one padel game, feel lost, and often don't come back. Nothing takes them from a first try to regular play, safely.”</p>
+  <div class="hmw">
+    <div>Make a first padel game cheap and low-pressure enough that a curious person just tries it?</div>
+    <div>Teach safe basics through short drills, so beginners avoid early injuries like tennis elbow?</div>
+    <div>Show beginners visible progress over four weeks, so they keep coming back?</div>
+    <div>Match a new player with three others at her level, time and area, for a fair first match?</div>
+  </div>
+</section>
+
+<section class="sec" id="solution" aria-labelledby="sol-h">
+  <p class="kicker">The solution</p>
+  <h2 class="st" id="sol-h">Four weeks from first swing to first real match, with safety built into every step.</h2>
+  <div class="feat"><img src="assets/screens/01-discover.jpg" alt="Discover screen: a padel player mid-smash, an Experience Padel tag and a ₹199 first game offer" width="390" height="800" loading="lazy"><div><p class="num">01</p><h3>A ₹199 first game, no partner needed</h3><p>The offer removes the two big blockers: cost and finding three other people. The 4-week track is shown up front, so the first game reads as week one of four.</p><p class="why">The copy follows the brand's campaign voice: short, warm, everyday. My own line, “Experience Padel”, sits in a small tag.</p></div></div>
+  <div class="feat"><img src="assets/screens/02-safety-check.jpg" alt="Safety check: four yes or no questions and advice for a knee-friendly warm-up" width="390" height="800" loading="lazy"><div><p class="num">02</p><h3>A 30-second safety check</h3><p>Four questions about past pain and activity level. The answers tune the warm-up and the drill load, and every session starts with a 10-minute warm-up.</p><p class="why">Safety is the reason to choose a fitness brand over a booking app. It's guidance, not medical advice, and the screen says so.</p></div></div>
+  <div class="feat"><img src="assets/screens/03-drill.jpg" alt="Drill screen: video, three steps for a safe grip and swing, and a red Stop if note about elbow pain" width="390" height="800" loading="lazy"><div><p class="num">03</p><h3>Short drills with a “Stop if” on every one</h3><p>Ready position, a safe grip and swing, using the walls. Each drill is under 6 minutes, with three steps, a coach tip and a clear point to stop.</p><p class="why">Tennis elbow is the most common padel injury. The warning sign is shown during the drill, when it's needed.</p></div></div>
+  <div class="feat"><img src="assets/screens/04-level-up.jpg" alt="Level up screen: a 1.5 badge with confetti and stats for drills, sessions and sore elbows" width="390" height="800" loading="lazy"><div><p class="num">04</p><h3>Small wins you can see</h3><p>One level number and a four-stage track: try, coached, confident, playing. Level 1.5 arrives with a badge, confetti and an optional chime, and unlocks matched games. Rest days are part of the plan.</p><p class="why">Progress you can see is what brings people back for one more session.</p></div></div>
+  <div class="feat"><img src="assets/screens/05-match.jpg" alt="Matched game: three players at level 1.4 to 1.6, a Play with filter, court details and a cost split" width="390" height="800" loading="lazy"><div><p class="num">05</p><h3>A fair first match, one tap to join</h3><p>Three players at her level, near her, at a time she plays. An optional “Play with” setting offers Anyone, Mixed or Women only. The warm-up is included and the cost is split four ways.</p><p class="why">A fair first match is what turns a beginner into a regular. The play preference is asked at the match, where it's used, and never on the profile.</p></div></div>
+  <div class="feat"><img src="assets/screens/06-after-game.jpg" alt="After the game: a fairness rating, a body check, a cool-down tip and a beginner ladder" width="390" height="800" loading="lazy"><div><p class="num">06</p><h3>After the game: how was it, and what's next</h3><p>A fairness rating and a “how does your body feel?” check improve future matches. Then a beginner club ladder keeps them playing every week.</p><p class="why">One good match is a start. A weekly ladder is what makes it a habit.</p></div></div>
+</section>
+
+<section class="sec" id="built" aria-labelledby="built-h">
+  <p class="kicker">The build</p>
+  <h2 class="st" id="built-h">A coded, phone-first prototype with motion and sound.</h2>
+  <p class="lead">A dark base with a soft moving glow, glass cards, bold type and action photos, following the brand's public design language. Screens slide in, checkmarks spring, the level ring fills and booking draws a tick. Win chimes are off by default, and all motion stops if your phone is set to reduce motion.</p>
+  <div class="shots">
+    <figure><img src="assets/screens/01-discover.jpg" alt="" loading="lazy"><figcaption>Discover</figcaption></figure>
+    <figure><img src="assets/screens/02-safety-check.jpg" alt="" loading="lazy"><figcaption>Safety check</figcaption></figure>
+    <figure><img src="assets/screens/03-drill.jpg" alt="" loading="lazy"><figcaption>Drill</figcaption></figure>
+    <figure><img src="assets/screens/04-level-up.jpg" alt="" loading="lazy"><figcaption>Small win</figcaption></figure>
+    <figure><img src="assets/screens/05-match.jpg" alt="" loading="lazy"><figcaption>Matched game</figcaption></figure>
+    <figure><img src="assets/screens/06-after-game.jpg" alt="" loading="lazy"><figcaption>What's next</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="process" aria-labelledby="process-h">
+  <p class="kicker">The process</p>
+  <h2 class="st" id="process-h">From a trend to a working prototype, one decision at a time.</h2>
+  <div class="steps">
+    <div><b>Research</b><p>I looked at the racket-sport trend in India: interest, court growth, who plays, and what injures beginners.</p></div>
+    <div><b>Problem</b><p>I chose the beginner gap, from first try to regular play, and moved from pickleball to padel for its growth and revenue per court.</p></div>
+    <div><b>Wireframes</b><p>Seven low-fi phone screens, from discovery to the club ladder, with safety on every step.</p></div>
+    <div><b>Prototype</b><p>Plain HTML, CSS and JavaScript, with motion, optional sound and licensed photos. No brand assets.</p></div>
+  </div>
+  <p class="ai">AI-assisted research and prototyping. I framed the problem, made the design calls and reviewed every screen.</p>
+  <details><summary>See the wireframes</summary><img class="wide" src="assets/wireframes.jpg" alt="Greyscale wireframes of seven phone screens" loading="lazy"></details>
+</section>
+
+<section class="sec" id="next" aria-labelledby="next-h">
+  <p class="kicker">What's next?</p>
+  <h2 class="st" id="next-h">What I'd test next, and what I'd build.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Test</h3><ul><li>Share of first-game players who book a second within 14 days</li><li>Share who finish the 4-week track with drills done before the first match</li><li>Injury reports in the first four weeks, and post-game fairness ratings</li></ul></div>
+    <div class="card"><h3>Build</h3><ul><li>Coach feedback on drill videos</li><li>Club ladders and leagues beyond the first one</li><li>A pickleball track using the same pattern</li></ul></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <p class="closing">Building design solutions to real-world problems.</p>
+  <p style="margin:-12px 0 24px;color:rgba(250,247,242,.8)">I don't design screens. I translate experiences.</p>
+  <div class="links"><a href="mailto:samvijkum@gmail.com">Let's talk</a><a href="https://www.linkedin.com/in/callmesam" rel="noopener">LinkedIn</a><a href="assets/Samir_Vijay_Kumar_Resume.pdf">Resume</a><a href="https://samir-vijay-kumar.github.io/pause-before-you-pay/">Also see: Pause Before You Pay</a></div>
+  <small>Designed and built by Samir Vijay Kumar. Photos from Unsplash.</small>
+  <small>© 2026 Samir Vijay Kumar. All rights reserved.</small>
+  <small>Unofficial concept. Not affiliated with or endorsed by Cult.fit or Cult.</small>
+</div></footer>
+<script>
+(function(){var f=document.getElementById("proto");
+document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".tour ol button").forEach(function(x){x.removeAttribute("aria-current")});
+  if(b.closest("ol"))b.setAttribute("aria-current","true");
+  try{f.contentWindow.postMessage({pbr:"go",step:+b.dataset.step},location.origin)}catch(e){}})});
+})();
+</script>
+</body>
+</html>
